@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Task Manager | Streamline Collaborative Workflow</title>
+    <meta name="description" content="Collaboratively manage team tasks, monitor project metrics on a live dashboard, and assign items.">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Chart.js CDN for interactive visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- ==========================================
+         1. AUTHENTICATION SCREENS (LOGIN / SIGNUP)
+         ========================================== -->
+    <div id="auth-view" class="auth-wrapper animate-fade-in">
+        
+        <!-- Login Card -->
+        <div id="login-card" class="auth-card animate-scale-in">
+            <div class="auth-logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>TaskFlow</span>
+            </div>
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Log in to manage your tasks and projects</p>
+            </div>
+            <form id="login-form" class="auth-form" onsubmit="event.preventDefault(); auth.login();">
+                <div class="form-group">
+                    <label class="form-label" for="login-email">Email Address</label>
+                    <div class="input-container">
+                        <input class="form-input" type="email" id="login-email" required placeholder="name@domain.com">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <div class="input-container">
+                        <input class="form-input" type="password" id="login-password" required placeholder="••••••••">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <span>Sign In</span>
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                </button>
+            </form>
+            <div class="auth-footer">
+                Don't have an account? <a href="#" onclick="auth.showSignup(event)">Sign Up</a>
+            </div>
+        </div>
+
+        <!-- Signup Card -->
+        <div id="signup-card" class="auth-card animate-scale-in" style="display: none;">
+            <div class="auth-logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>TaskFlow</span>
+            </div>
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Join TaskFlow and collaborate with your team</p>
+            </div>
+            <form id="signup-form" class="auth-form" onsubmit="event.preventDefault(); auth.signup();">
+                <div class="form-group">
+                    <label class="form-label" for="signup-name">Full Name</label>
+                    <div class="input-container">
+                        <input class="form-input" type="text" id="signup-name" required minlength="2" maxlength="50" placeholder="John Doe">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signup-email">Email Address</label>
+                    <div class="input-container">
+                        <input class="form-input" type="email" id="signup-email" required placeholder="name@domain.com">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="signup-password">Password</label>
+                    <div class="input-container">
+                        <input class="form-input" type="password" id="signup-password" required minlength="6" placeholder="At least 6 characters">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                </div>
+                <button type="submit" class="auth-btn">
+                    <span>Create Account</span>
+                    <i class="fa-solid fa-user-plus"></i>
+                </button>
+            </form>
+            <div class="auth-footer">
+                Already have an account? <a href="#" onclick="auth.showLogin(event)">Log In</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ==========================================
+         2. CORE WEB APP SHELL (SIDEBAR + CONTENT)
+         ========================================== -->
+    <div id="app-view" class="app-wrapper" style="display: none;">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="app-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>TaskFlow</span>
+                </div>
+                <button class="theme-toggle" onclick="ui.toggleTheme()" title="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-project-selector">
+                <span class="sidebar-label">Active Project</span>
+                <select id="project-select" class="project-dropdown" onchange="projects.selectProject(this.value)">
+                    <!-- Options injected dynamically -->
+                    <option value="">No Active Project</option>
+                </select>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button id="nav-projects" class="nav-item" onclick="router.navigateTo('projects')">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>My Projects</span>
+                </button>
+                <button id="nav-dashboard" class="nav-item" onclick="router.navigateTo('dashboard')">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button id="nav-board" class="nav-item" onclick="router.navigateTo('board')">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span>Kanban Board</span>
+                </button>
+                <button id="nav-members" class="nav-item" onclick="router.navigateTo('members')">
+                    <i class="fa-solid fa-user-group"></i>
+                    <span>Team Members</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div id="user-avatar" class="avatar">U</div>
+                    <div class="user-info">
+                        <span id="user-display-name" class="user-name">User Name</span>
+                        <span id="user-display-email" class="user-email">user@domain.com</span>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="auth.logout()">
+                    <span>Sign Out</span>
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Controller -->
+        <main class="app-content">
+            <header class="content-header">
+                <div class="header-title-container">
+                    <span id="header-badge" class="header-project-badge">No Project</span>
+                    <h1 id="view-title" class="header-title">View Title</h1>
+                </div>
+                <div id="header-actions" class="header-actions">
+                    <!-- Actions injected dynamically based on current page -->
+                </div>
+            </header>
+
+            <div class="view-container">
+                
+                <!-- view 2.1: Projects Dashboard/List -->
+                <section id="projects-view" class="view-section animate-slide-up">
+                    <div class="projects-header">
+                        <h2>Manage Projects</h2>
+                        <button class="primary-btn" onclick="ui.showModal('project-modal')">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Create Project</span>
+                        </button>
+                    </div>
+                    <div id="projects-grid" class="projects-grid">
+                        <!-- Projects loaded dynamically -->
+                    </div>
+                </section>
+
+                <!-- view 2.2: Metrics Dashboard -->
+                <section id="dashboard-view" class="view-section animate-slide-up">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-details">
+                                <span id="stat-total" class="stat-value">0</span>
+                                <span class="stat-label">Total Tasks</span>
+                            </div>
+                            <div class="stat-icon blue">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-details">
+                                <span id="stat-todo" class="stat-value">0</span>
+                                <span class="stat-label">To Do</span>
+                            </div>
+                            <div class="stat-icon yellow">
+                                <i class="fa-regular fa-square"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-details">
+                                <span id="stat-progress" class="stat-value">0</span>
+                                <span class="stat-label">In Progress</span>
+                            </div>
+                            <div class="stat-icon blue">
+                                <i class="fa-solid fa-spinner"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-details">
+                                <span id="stat-done" class="stat-value">0</span>
+                                <span class="stat-label">Completed</span>
+                            </div>
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-details">
+                                <span id="stat-overdue" class="stat-value">0</span>
+                                <span class="stat-label">Overdue Tasks</span>
+                            </div>
+                            <div class="stat-icon red">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-row">
+                        <div class="chart-card">
+                            <span class="chart-title">Tasks by Status</span>
+                            <div class="chart-container">
+                                <canvas id="statusChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <span class="chart-title">Tasks by Assignee</span>
+                            <div class="chart-container">
+                                <canvas id="assigneeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- view 2.3: Kanban Board -->
+                <section id="board-view" class="view-section animate-slide-up" style="height: 100%;">
+                    <div class="kanban-board">
+                        <!-- Column 1: TO DO -->
+                        <div class="kanban-column" id="col-todo" ondragover="ui.allowDrop(event)" ondragleave="ui.dragLeave(event)" ondrop="ui.handleDrop(event, 'TO_DO')">
+                            <div class="column-header">
+                                <div class="column-title-wrapper">
+                                    <div class="column-dot todo"></div>
+                                    <span class="column-title">To Do</span>
+                                </div>
+                                <span id="count-todo" class="column-count">0</span>
+                            </div>
+                            <div class="column-cards" id="cards-todo">
+                                <!-- Cards injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Column 2: IN PROGRESS -->
+                        <div class="kanban-column" id="col-inprogress" ondragover="ui.allowDrop(event)" ondragleave="ui.dragLeave(event)" ondrop="ui.handleDrop(event, 'IN_PROGRESS')">
+                            <div class="column-header">
+                                <div class="column-title-wrapper">
+                                    <div class="column-dot progress"></div>
+                                    <span class="column-title">In Progress</span>
+                                </div>
+                                <span id="count-inprogress" class="column-count">0</span>
+                            </div>
+                            <div class="column-cards" id="cards-inprogress">
+                                <!-- Cards injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Column 3: DONE -->
+                        <div class="kanban-column" id="col-done" ondragover="ui.allowDrop(event)" ondragleave="ui.dragLeave(event)" ondrop="ui.handleDrop(event, 'DONE')">
+                            <div class="column-header">
+                                <div class="column-title-wrapper">
+                                    <div class="column-dot done"></div>
+                                    <span class="column-title">Done</span>
+                                </div>
+                                <span id="count-done" class="column-count">0</span>
+                            </div>
+                            <div class="column-cards" id="cards-done">
+                                <!-- Cards injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- view 2.4: Members Management -->
+                <section id="members-view" class="view-section animate-slide-up">
+                    <div class="members-wrapper">
+                        <div class="members-card">
+                            <div class="members-card-header">Project Workspace Members</div>
+                            <table class="members-table">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Email Address</th>
+                                        <th>Role</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="members-table-body">
+                                    <!-- Injected dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div id="add-member-section" class="add-member-card">
+                            <h3>Invite Member</h3>
+                            <form id="add-member-form" class="auth-form" onsubmit="event.preventDefault(); projects.addMember();">
+                                <div class="form-group">
+                                    <label class="form-label" for="member-email">Email Address</label>
+                                    <input class="form-input" style="padding-left: 16px;" type="email" id="member-email" required placeholder="colleague@domain.com">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="member-role">Assign Role</label>
+                                    <select id="member-role" class="select-input" required>
+                                        <option value="MEMBER">Member (Read / Edit Own Tasks)</option>
+                                        <option value="ADMIN">Admin (Full Control)</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="primary-btn" style="justify-content: center; padding: 12px;">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                    <span>Add Member</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ==========================================
+         3. SYSTEM MODALS (CREATE TASK / PROJECT)
+         ========================================== -->
+    
+    <!-- Create/Edit Project Modal -->
+    <div id="project-modal" class="modal-overlay">
+        <div class="modal-container animate-scale-in">
+            <div class="modal-header">
+                <h3>Create New Project</h3>
+                <button class="modal-close-btn" onclick="ui.hideModal('project-modal')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="project-form" onsubmit="event.preventDefault(); projects.createProject();">
+                <div class="modal-body auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="project-name">Project Title</label>
+                        <input class="form-input" style="padding-left: 16px;" type="text" id="project-name" required placeholder="e.g. Website Redesign">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="project-desc">Description</label>
+                        <textarea class="textarea-input" id="project-desc" placeholder="Summarize project goals, scope, and parameters..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="secondary-btn" onclick="ui.hideModal('project-modal')">Cancel</button>
+                    <button type="submit" class="primary-btn">Create Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create/Edit Task Modal -->
+    <div id="task-modal" class="modal-overlay">
+        <div class="modal-container animate-scale-in">
+            <div class="modal-header">
+                <h3 id="task-modal-title">Create Task</h3>
+                <button class="modal-close-btn" onclick="ui.hideModal('task-modal')">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="task-form" onsubmit="event.preventDefault(); tasks.saveTask();">
+                <input type="hidden" id="task-id">
+                <div class="modal-body auth-form">
+                    <div class="form-group">
+                        <label class="form-label" for="task-title">Task Title</label>
+                        <input class="form-input" style="padding-left: 16px;" type="text" id="task-title" required placeholder="e.g. Implement OAuth Flow">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="task-desc">Description</label>
+                        <textarea class="textarea-input" id="task-desc" placeholder="Details of the task..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="task-due">Due Date</label>
+                        <input class="form-input" style="padding-left: 16px;" type="date" id="task-due" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="task-priority">Priority</label>
+                        <select id="task-priority" class="select-input" required>
+                            <option value="LOW">Low</option>
+                            <option value="MEDIUM" selected>Medium</option>
+                            <option value="HIGH">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="task-assignee">Assign To</label>
+                        <select id="task-assignee" class="select-input">
+                            <option value="">Unassigned</option>
+                            <!-- Dynamically loaded members -->
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="secondary-btn" onclick="ui.hideModal('task-modal')">Cancel</button>
+                    <button type="submit" id="task-submit-btn" class="primary-btn">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         4. FLOATING TOAST NOTIFICATION CONTAINER
+         ========================================== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Custom JS logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>

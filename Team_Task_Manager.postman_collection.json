@@ -25,15 +25,15 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Chakri Admin\",\n  \"email\": \"admin@test.com\",\n  \"password\": \"securepassword123\"\n}"
+              "raw": "{\n  \"name\": \"Chakri Admin\",\n  \"email\": \"admin@test.com\",\n  \"password\": \"admin123\"\n}"
             },
             "url": {
-              "raw": "http://localhost:8080/api/auth/signup",
+              "raw": "http://localhost:{{port}}/api/auth/signup",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "auth",
@@ -74,15 +74,15 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Chakri Member\",\n  \"email\": \"member@test.com\",\n  \"password\": \"securepassword123\"\n}"
+              "raw": "{\n  \"name\": \"Chakri Member\",\n  \"email\": \"member@test.com\",\n  \"password\": \"member123\"\n}"
             },
             "url": {
-              "raw": "http://localhost:8080/api/auth/signup",
+              "raw": "http://localhost:{{port}}/api/auth/signup",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "auth",
@@ -123,15 +123,15 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"securepassword123\"\n}"
+              "raw": "{\n  \"email\": \"admin@test.com\",\n  \"password\": \"admin123\"\n}"
             },
             "url": {
-              "raw": "http://localhost:8080/api/auth/login",
+              "raw": "http://localhost:{{port}}/api/auth/login",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "auth",
@@ -172,15 +172,15 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"member@test.com\",\n  \"password\": \"securepassword123\"\n}"
+              "raw": "{\n  \"email\": \"member@test.com\",\n  \"password\": \"member123\"\n}"
             },
             "url": {
-              "raw": "http://localhost:8080/api/auth/login",
+              "raw": "http://localhost:{{port}}/api/auth/login",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "auth",
@@ -226,12 +226,12 @@
               "raw": "{\n  \"name\": \"Apollo Team Task Board\",\n  \"description\": \"Collaborative project to build the next-gen web platform.\"\n}"
             },
             "url": {
-              "raw": "http://localhost:8080/api/projects",
+              "raw": "http://localhost:{{port}}/api/projects",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects"
@@ -246,12 +246,12 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/projects",
+              "raw": "http://localhost:{{port}}/api/projects",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects"
@@ -266,12 +266,12 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/projects/{{project_id}}",
+              "raw": "http://localhost:{{port}}/api/projects/{{project_id}}",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects",
@@ -297,12 +297,12 @@
               "raw": "{\n  \"email\": \"member@test.com\",\n  \"role\": \"MEMBER\"\n}"
             },
             "url": {
-              "raw": "http://localhost:8080/api/projects/{{project_id}}/members",
+              "raw": "http://localhost:{{port}}/api/projects/{{project_id}}/members",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects",
@@ -319,12 +319,12 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/projects/{{project_id}}/members",
+              "raw": "http://localhost:{{port}}/api/projects/{{project_id}}/members",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects",
@@ -341,12 +341,12 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/projects/{{project_id}}/members/{{member_user_id}}",
+              "raw": "http://localhost:{{port}}/api/projects/{{project_id}}/members/{{member_user_id}}",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects",
@@ -394,12 +394,12 @@
               "raw": "{\n  \"title\": \"Set Up Database Schema\",\n  \"description\": \"Initialize MySQL tables for User, Project, ProjectMember, and Task.\",\n  \"dueDate\": \"2026-05-30\",\n  \"priority\": \"HIGH\"\n}"
             },
             "url": {
-              "raw": "http://localhost:8080/api/projects/{{project_id}}/tasks",
+              "raw": "http://localhost:{{port}}/api/projects/{{project_id}}/tasks",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects",
@@ -416,12 +416,12 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/projects/{{project_id}}/tasks",
+              "raw": "http://localhost:{{port}}/api/projects/{{project_id}}/tasks",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects",
@@ -448,12 +448,12 @@
               "raw": "{\n  \"title\": \"Set Up Database Schema - V2\",\n  \"description\": \"Initialize MySQL tables for User, Project, ProjectMember, and Task with sample data.\",\n  \"dueDate\": \"2026-05-31\",\n  \"priority\": \"HIGH\"\n}"
             },
             "url": {
-              "raw": "http://localhost:8080/api/projects/{{project_id}}/tasks/{{task_id}}",
+              "raw": "http://localhost:{{port}}/api/projects/{{project_id}}/tasks/{{task_id}}",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects",
@@ -471,12 +471,12 @@
             "method": "PUT",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/projects/{{project_id}}/tasks/{{task_id}}/assign?assigneeId={{member_user_id}}",
+              "raw": "http://localhost:{{port}}/api/projects/{{project_id}}/tasks/{{task_id}}/assign?assigneeId={{member_user_id}}",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects",
@@ -511,12 +511,12 @@
             "method": "PUT",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/projects/{{project_id}}/tasks/{{task_id}}/status?status=IN_PROGRESS",
+              "raw": "http://localhost:{{port}}/api/projects/{{project_id}}/tasks/{{task_id}}/status?status=IN_PROGRESS",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects",
@@ -541,12 +541,12 @@
             "method": "DELETE",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/projects/{{project_id}}/tasks/{{task_id}}",
+              "raw": "http://localhost:{{port}}/api/projects/{{project_id}}/tasks/{{task_id}}",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects",
@@ -569,12 +569,12 @@
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "http://localhost:8080/api/projects/{{project_id}}/dashboard",
+              "raw": "http://localhost:{{port}}/api/projects/{{project_id}}/dashboard",
               "protocol": "http",
               "host": [
                 "localhost"
               ],
-              "port": "8080",
+              "port": "{{port}}",
               "path": [
                 "api",
                 "projects",
@@ -619,6 +619,11 @@
     }
   ],
   "variable": [
+    {
+      "key": "port",
+      "value": "8081",
+      "type": "string"
+    },
     {
       "key": "jwt_token",
       "value": "",
